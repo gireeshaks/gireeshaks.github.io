@@ -203,6 +203,11 @@ img[alt*="ISC2"] {
   border-top: 1px solid var(--border-hairline);
 }
 
+.print-contact-line,
+.print-role-title {
+  display: none;
+}
+
 .skip-link {
   position: absolute;
   top: -100px;
@@ -1870,7 +1875,24 @@ img[alt*="ISC2"] {
 
 /* Crisp Executive Print-to-PDF Stylesheet */
 @media print {
-  .site-header, .lens-bar, .hero-cta-group, .os-overlay, .case-toggle-btn, .toast-notification, .floating-nav-cluster, .case-header-controls {
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  html {
+    font-size: 10.5px !important;
+  }
+  .site-header, .lens-bar, .hero-cta-group, .os-overlay, .case-toggle-btn,
+  .toast-notification, .floating-nav-cluster, .case-header-controls,
+  .ecosystem-flow, .contact-section, .cert-verify-link, #btn-credly-wallet,
+  #footer-link-top, .typewriter-cursor, .hero-typewriter-row {
     display: none !important;
   }
   body, [data-theme="dark"] {
@@ -1885,12 +1907,215 @@ img[alt*="ISC2"] {
     --brand-primary: #0F2942;
     --accent-highlight: #92400E;
     --border-hairline: #D1D5DB;
+    --border-strong: #9CA3AF;
+    line-height: 1.42 !important;
   }
-  .section, .hero-section, .contact-section {
-    padding: 1.25rem 0 !important;
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .print-role-title {
+    display: block !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: #0F2942 !important;
+    margin: 0.15rem 0 0.25rem 0 !important;
+  }
+  .print-contact-line {
+    display: block !important;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #374151;
+    font-weight: 600;
+    margin: 0.15rem 0 0.55rem 0;
+  }
+  .hero-section {
+    padding: 0 0 0.75rem 0 !important;
+  }
+  .section {
+    padding: 0.7rem 0 !important;
+    border-top: 1px solid #E5E7EB !important;
+    border-bottom: none !important;
+  }
+  .section-header {
+    margin-bottom: 0.55rem !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .section-title {
+    font-size: 1.32rem !important;
+    margin-bottom: 0.15rem !important;
+  }
+  .section-subtitle {
+    font-size: 0.84rem !important;
+    margin-top: 0.15rem !important;
+    margin-bottom: 0 !important;
+  }
+  .hero-title {
+    font-size: 2.1rem !important;
+    margin-bottom: 0.2rem !important;
+  }
+  .hero-bio {
+    font-size: 0.86rem !important;
+    margin-bottom: 0.55rem !important;
+  }
+  .hero-grid {
+    grid-template-columns: 1.55fr 1fr !important;
+    gap: 1.1rem !important;
+  }
+  .executive-dossier-card {
+    padding: 0.85rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .executive-seal {
+    width: 3.1rem !important;
+    height: 3.1rem !important;
+  }
+  .dossier-list li {
+    padding: 0.28rem 0 !important;
+    font-size: 0.78rem !important;
+  }
+  .dossier-badges-mini {
+    margin-top: 0.5rem !important;
+    padding-top: 0.45rem !important;
+    gap: 0.35rem !important;
+  }
+  .dossier-badges-mini img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+  .impact-strip {
+    grid-template-columns: repeat(4, 1fr) !important;
+    margin-top: 0.75rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .impact-metric {
+    padding: 0.55rem 0.65rem !important;
+    border-bottom: none !important;
+    border-inline-end: 1px solid #D1D5DB !important;
+  }
+  .impact-metric:last-child {
+    border-inline-end: none !important;
+  }
+  .metric-value {
+    font-size: 1.2rem !important;
+  }
+  .pillars-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.55rem !important;
+  }
+  .pillar-card {
+    padding: 0.65rem 0.75rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .pillar-tags {
+    margin-top: 0.35rem !important;
+    gap: 0.25rem !important;
+  }
+  .pillar-tag {
+    font-size: 0.68rem !important;
+    padding: 0.12rem 0.38rem !important;
+  }
+  .case-studies-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.65rem !important;
+  }
+  .case-card {
+    padding: 0.7rem 0.8rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .case-title {
+    font-size: 0.96rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+  .case-summary {
+    font-size: 0.8rem !important;
+    margin-bottom: 0.45rem !important;
+  }
+  .case-kpis {
+    padding: 0.38rem 0.45rem !important;
+    margin-bottom: 0.45rem !important;
+    gap: 0.35rem !important;
+  }
+  .case-kpi-num {
+    font-size: 0.88rem !important;
   }
   .case-details-panel {
     display: block !important;
+    padding-top: 0.35rem !important;
+    margin-top: 0.25rem !important;
+  }
+  .case-details-panel li {
+    font-size: 0.78rem !important;
+    margin-bottom: 0.22rem !important;
+  }
+  .timeline-item {
+    padding: 0.75rem 0.9rem !important;
+    margin-bottom: 0.65rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .timeline-bullets li {
+    font-size: 0.8rem !important;
+    margin-bottom: 0.22rem !important;
+  }
+  .early-career-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  .early-role-card {
+    padding: 0.5rem 0.65rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .credentials-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  .cert-card {
+    padding: 0.5rem 0.6rem !important;
+    gap: 0.5rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cert-badge-img {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .ms-fundamentals-bar {
+    padding: 0.55rem 0.75rem !important;
+    margin-top: 0.6rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .dual-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem !important;
+  }
+  .info-panel {
+    padding: 0.75rem 0.85rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .panel-heading {
+    font-size: 1.02rem !important;
+    margin-bottom: 0.55rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+  .award-item, .edu-item {
+    padding-bottom: 0.45rem !important;
+    margin-bottom: 0.45rem !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .site-footer {
+    padding: 0.55rem 0 0 0 !important;
+    margin-top: 0.45rem !important;
+    break-inside: avoid;
   }
 }
 
@@ -1990,10 +2215,6 @@ img[alt*="ISC2"] {
           </svg>
         </button>
 
-        <button type="button" class="btn btn-primary btn-sm" id="nav-btn-save-pdf" data-print-pdf="true" data-i18n="nav_cv">
-          Save PDF
-        </button>
-
         <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="primary-nav-links">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -2011,7 +2232,7 @@ img[alt*="ISC2"] {
       <div class="container">
         <div class="hero-grid">
           <div class="hero-content">
-            <p class="hero-eyebrow" data-i18n="hero_eyebrow">Bengaluru, India · 20+ Years Global Delivery across India, UAE, China, US &amp; EMEA</p>
+            <p class="hero-eyebrow" data-i18n="hero_eyebrow">Bengaluru, India · 20+ Years Across India, UAE &amp; China · Global US/EMEA/APAC Programs</p>
             <h1 class="hero-title" id="hero-main-heading">Gireesha K S</h1>
 
             <!-- Dynamic Role Typewriter -->
@@ -2019,6 +2240,8 @@ img[alt*="ISC2"] {
               <span id="hero-typewriter-text">Technical Program Manager — Cloud, WAN &amp; AI Network Infrastructure @ Google</span><span class="typewriter-cursor" aria-hidden="true"></span>
             </div>
 
+            <p class="print-role-title">Technical Program Manager — Cloud, WAN &amp; AI Network Infrastructure @ Google</p>
+            <p class="print-contact-line">gireeshaks@gmail.com · linkedin.com/in/gireeshaks · https://gireeshaks.github.io/ · Bengaluru, India</p>
             <p class="hero-bio" data-i18n="hero_bio">
               Senior and Principal-caliber technology leader with <strong>20+ years of international experience across India, the UAE, and China</strong> directing hyperscale cloud and AI/ML network programs at <strong>Google</strong>, <strong>14 years</strong> spearheading mission-critical enterprise ERP and zero-breach defense IT infrastructure as Deputy Head (IT &amp; ERP) at <strong>BrahMos Aerospace</strong>, and global ERP/ISO 9001 delivery in <strong>Sharjah, UAE</strong> and <strong>Guangzhou, China</strong>.
             </p>
@@ -2054,7 +2277,7 @@ img[alt*="ISC2"] {
               <!-- Note: To display your formal blazer studio headshot later, save it as assets/headshot.jpg and replace the two <span> lines below with: <img src="assets/headshot.jpg" alt="Gireesha K S" /> -->
               <div class="executive-seal" id="hero-executive-avatar">
                 <span class="seal-initials">GKS</span>
-                <span class="seal-sub">EXEC DOSSIER</span>
+                <span class="seal-sub">20+ YRS</span>
               </div>
               <div class="dossier-meta">
                 <h2 data-i18n="dossier_title">Executive Dossier</h2>
@@ -2073,7 +2296,7 @@ img[alt*="ISC2"] {
               </li>
               <li>
                 <span class="dossier-label" data-i18n="dos_lbl_geo">Global Footprint</span>
-                <span class="dossier-value" data-i18n="dos_val_geo">India · UAE · China · US/EMEA Teams</span>
+                <span class="dossier-value" data-i18n="dos_val_geo">India, UAE &amp; China · US/EMEA Teams</span>
               </li>
               <li>
                 <span class="dossier-label" data-i18n="dos_lbl_awards">Recognition</span>
@@ -2839,7 +3062,7 @@ img[alt*="ISC2"] {
               Open to peer exchanges, technical speaking invitations, and executive conversations across cloud &amp; AI infrastructure, multi-vendor hardware NPI, enterprise IT/ERP, and cybersecurity governance.
             </p>
             <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
-              ✓ Bengaluru, India · ✓ Global Track Record: India · UAE · China · US &amp; EMEA
+              ✓ Bengaluru, India · ✓ On-Site Experience: India, UAE &amp; China · ✓ Global US/EMEA/APAC Teams
             </p>
           </div>
 
@@ -2856,10 +3079,6 @@ img[alt*="ISC2"] {
               <span>in LinkedIn: linkedin.com/in/gireeshaks</span>
               <span>Connect ↗</span>
             </a>
-            <button type="button" class="contact-card-link" id="contact-btn-save-pdf" data-print-pdf="true" style="text-align: start; width: 100%;">
-              <span>📄 Save / Print Executive Profile (PDF)</span>
-              <span>Save PDF ↓</span>
-            </button>
           </div>
         </div>
       </div>
@@ -2975,7 +3194,7 @@ img[alt*="ISC2"] {
         nav_awards: 'Awards & Education',
         nav_contact: 'Contact',
         nav_cv: 'Save PDF',
-        hero_eyebrow: 'Bengaluru, India · 20+ Years Global Delivery across India, UAE, China, US & EMEA',
+        hero_eyebrow: 'Bengaluru, India · 20+ Years Across India, UAE & China · Global US/EMEA/APAC Programs',
         hero_bio: 'Senior and Principal-caliber technology leader with <strong>20+ years of international experience across India, the UAE, and China</strong> directing hyperscale cloud and AI/ML network programs at <strong>Google</strong>, <strong>14 years</strong> spearheading mission-critical enterprise ERP and zero-breach defense IT infrastructure as Deputy Head (IT &amp; ERP) at <strong>BrahMos Aerospace</strong>, and global ERP/ISO 9001 delivery in <strong>Sharjah, UAE</strong> and <strong>Guangzhou, China</strong>.',
         cta_cv: 'Print / Save Executive Profile (PDF)',
         cta_os: '>_ Launch Interactive OS / Terminal',
@@ -2988,7 +3207,7 @@ img[alt*="ISC2"] {
         dos_lbl_prior: 'Prior Leadership',
         dos_val_prior: 'Dy. Head (IT & ERP), BrahMos (14 Yrs)',
         dos_lbl_geo: 'Global Footprint',
-        dos_val_geo: 'India · UAE · China · US/EMEA Teams',
+        dos_val_geo: 'India, UAE & China · US/EMEA Teams',
         dos_lbl_awards: 'Recognition',
         dos_val_awards: '5x Google Awards (1 Spot, 4 Peer)',
         dos_lbl_visa: 'Core Domain',
@@ -3050,7 +3269,7 @@ img[alt*="ISC2"] {
         nav_awards: 'الجوائز والتعليم',
         nav_contact: 'تواصل معنا',
         nav_cv: 'حفظ PDF',
-        hero_eyebrow: 'بنغالورو، الهند · أكثر من 20 عاماً من القيادة التقنية العالمية في الهند والإمارات والصين وأمريكا وأوروبا',
+        hero_eyebrow: 'بنغالورو، الهند · أكثر من 20 عاماً في الهند والإمارات والصين · قيادة برامج عالمية عبر أمريكا وأوروبا وآسيا',
         hero_bio: 'قائد تنفيذي وتقني بخبرة تتجاوز <strong>20 عاماً</strong> في إدارة برامج البنية التحتية السحابية وشبكات الذكاء الاصطناعي في <strong>Google</strong>، و<strong>14 عاماً</strong> كنائب رئيس تقنية المعلومات وأنظمة تخطيط الموارد (ERP) والأمن السيبراني في <strong>BrahMos Aerospace</strong>، بالإضافة إلى قيادة مشاريع التحول الرقمي وأنظمة ERP والجودة ISO في <strong>الإمارات العربية المتحدة والصين والهند</strong>.',
         cta_cv: 'طباعة / حفظ الملف التنفيذي (PDF)',
         cta_os: '>_ تشغيل وضع النظام التفاعلي (Terminal)',
@@ -3063,7 +3282,7 @@ img[alt*="ISC2"] {
         dos_lbl_prior: 'القيادة السابقة',
         dos_val_prior: 'نائب رئيس تقنية المعلومات وERP — BrahMos',
         dos_lbl_geo: 'النطاق العالمي',
-        dos_val_geo: 'الإمارات · الهند · الصين · أمريكا وأوروبا',
+        dos_val_geo: 'الهند والإمارات والصين · فرق عالمية (US/EMEA)',
         dos_lbl_awards: 'التقدير والجوائز',
         dos_val_awards: '5 جوائز تميز في Google',
         dos_lbl_visa: 'المجالات الأساسية',
@@ -3160,7 +3379,7 @@ img[alt*="ISC2"] {
         nav_awards: 'ಪ್ರಶಸ್ತಿ ಮತ್ತು ಶಿಕ್ಷಣ',
         nav_contact: 'ಸಂಪರ್ಕಿಸಿ',
         nav_cv: 'PDF ಉಳಿಸಿ',
-        hero_eyebrow: 'ಬೆಂಗಳೂರು, ಭಾರತ · ಭಾರತ, ಯುಎಇ, ಚೀನಾ, ಅಮೆರಿಕ ಮತ್ತು ಯುರೋಪ್‌ನಲ್ಲಿ 20+ ವರ್ಷಗಳ ಜಾಗತಿಕ ತಂತ್ರಜ್ಞಾನ ನಾಯಕತ್ವ',
+        hero_eyebrow: 'ಬೆಂಗಳೂರು, ಭಾರತ · ಭಾರತ, ಯುಎಇ ಮತ್ತು ಚೀನಾದಲ್ಲಿ 20+ ವರ್ಷಗಳ ಅನುಭವ · ಜಾಗತಿಕ US/EMEA/APAC ಕಾರ್ಯಕ್ರಮಗಳು',
         hero_bio: '<strong>Google</strong> ನಲ್ಲಿ ಕ್ಲೌಡ್ ಮತ್ತು AI ನೆಟ್‌ವರ್ಕ್ ಕಾರ್ಯಕ್ರಮಗಳನ್ನು ಮುನ್ನಡೆಸುತ್ತಿರುವ, <strong>BrahMos Aerospace</strong> ನಲ್ಲಿ <strong>14 ವರ್ಷಗಳ</strong> ಕಾಲ ಉಪ ಮುಖ್ಯಸ್ಥರಾಗಿ (IT &amp; ERP) ಸೇವೆ ಸಲ್ಲಿಸಿದ ಮತ್ತು <strong>ಭಾರತ, ಯುಎಇ ಹಾಗೂ ಚೀನಾದಲ್ಲಿ</strong> ಒಟ್ಟು <strong>20+ ವರ್ಷಗಳ</strong> ಜಾಗತಿಕ ತಂತ್ರಜ್ಞಾನ ನಾಯಕತ್ವದ ಅನುಭವ ಹೊಂದಿರುವ ಹಿರಿಯ ವೃತ್ತಿಪರರು.',
         cta_cv: 'ಎಕ್ಸಿಕ್ಯೂಟಿವ್ ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ (PDF)',
         cta_os: '>_ ಇಂಟರಾಕ್ಟಿವ್ OS / ಟರ್ಮಿನಲ್ ತೆರೆಯಿರಿ',
@@ -3197,7 +3416,7 @@ img[alt*="ISC2"] {
         nav_awards: 'पुरस्कार व शिक्षा',
         nav_contact: 'संपर्क करें',
         nav_cv: 'PDF सेव करें',
-        hero_eyebrow: 'बेंगलुरु, भारत · भारत, यूएई, चीन, अमेरिका और यूरोप में 20+ वर्षों का वैश्विक तकनीकी नेतृत्व',
+        hero_eyebrow: 'बेंगलुरु, भारत · भारत, यूएई और चीन में 20+ वर्षों का अनुभव · वैश्विक US/EMEA/APAC प्रोग्राम नेतृत्व',
         hero_bio: '<strong>20+ वर्षों</strong> के वैश्विक अनुभव के साथ वरिष्ठ टेक्नोलॉजी लीडर — वर्तमान में <strong>Google</strong> में हाइपरस्केल क्लाउड और AI नेटवर्क प्रोग्राम्स का नेतृत्व, पूर्व में <strong>BrahMos Aerospace</strong> में उप प्रमुख (IT एवं ERP) के रूप में <strong>14 वर्षों</strong> का सफल नेतृत्व, तथा <strong>यूएई, चीन और भारत</strong> में एंटरप्राइज ERP व ISO परिवर्तन का अनुभव।',
         cta_cv: 'एग्जीक्यूटिव प्रोफ़ाइल सेव करें (PDF)',
         cta_os: '>_ इंटरैक्टिव OS / टर्मिनल खोलें',
@@ -3234,7 +3453,7 @@ img[alt*="ISC2"] {
         nav_awards: '荣誉与学历',
         nav_contact: '联系方式',
         nav_cv: '保存 PDF',
-        hero_eyebrow: '印度班加罗尔 · 跨印度、阿联酋、中国及欧美 20+ 年全球技术领导经验',
+        hero_eyebrow: '印度班加罗尔 · 20+ 年跨印度、阿联酋与中国经验 · 统筹全球 US/EMEA/APAC 工程项目',
         hero_bio: '拥有 <strong>20 余年</strong>全球技术管理经验的资深技术高管：现任 <strong>Google</strong> 云与 AI 网络基础设施技术项目经理；曾任 <strong>BrahMos Aerospace</strong> IT 与 ERP 副主管长达 <strong>14 年</strong>，并具备在<strong>中国广州、阿联酋及印度</strong>主导企业级 ERP 与 ISO 体系建设的实战经验。',
         cta_cv: '打印 / 保存高管履历 (PDF)',
         cta_os: '>_ 启动交互式 OS / 终端模式',
@@ -3271,7 +3490,7 @@ img[alt*="ISC2"] {
         nav_awards: '受賞歴・学歴',
         nav_contact: 'お問い合わせ',
         nav_cv: 'PDF保存',
-        hero_eyebrow: 'インド・ベンガルール · インド・UAE・中国・欧米にわたる20年以上のグローバル統括実績',
+        hero_eyebrow: 'インド・ベンガルール · インド・UAE・中国で20年以上の実績 · グローバル US/EMEA/APAC 統括',
         hero_bio: '<strong>Google</strong> におけるハイパースケール・クラウド／AIネットワーク基盤プログラムの統括、<strong>BrahMos Aerospace</strong> での <strong>14年間</strong>にわたる IT・ERP 副部門長としてのミッションクリティカル基盤運用、さらに <strong>UAE・中国・インド</strong>でのグローバル ERP／ISO 推進など、<strong>20年以上</strong>のリーダーシップ実績を有します。',
         cta_cv: 'エグゼクティブ概要を保存 (PDF)',
         cta_os: '>_ インタラクティブ OS / ターミナルを起動',
@@ -3308,7 +3527,7 @@ img[alt*="ISC2"] {
         nav_awards: '수상 및 학력',
         nav_contact: '연락처',
         nav_cv: 'PDF 저장',
-        hero_eyebrow: '인도 벵갈루루 · 인도·UAE·중국·미국·유럽 20년 이상 글로벌 기술 리더십',
+        hero_eyebrow: '인도 벵갈루루 · 인도·UAE·중국 20년+ 경력 · 글로벌 US/EMEA/APAC 프로그램 총괄',
         hero_bio: '<strong>Google</strong>의 하이퍼스케일 클라우드 및 AI 네트워크 인프라 프로그램 총괄, <strong>BrahMos Aerospace</strong>에서 <strong>14년간</strong> IT &amp; ERP 부총괄로서 무중단 보안 인프라 지휘, 그리고 <strong>UAE·중국·인도</strong>에서의 글로벌 ERP 및 ISO 혁신을 이끈 <strong>20년 이상</strong> 경력의 기술 리더입니다.',
         cta_cv: '임원 프로필 저장 (PDF)',
         cta_os: '>_ 인터랙티브 OS / 터미널 모드 실행',
@@ -3345,7 +3564,7 @@ img[alt*="ISC2"] {
         nav_awards: 'Награды и образование',
         nav_contact: 'Контакты',
         nav_cv: 'Сохранить PDF',
-        hero_eyebrow: 'Бангалор, Индия · 20+ лет глобального ИТ-лидерства в Индии, ОАЭ, Китае, США и Европе',
+        hero_eyebrow: 'Бангалор, Индия · 20+ лет опыта в Индии, ОАЭ и Китае · Глобальные программы US/EMEA/APAC',
         hero_bio: 'Технологический руководитель с опытом более <strong>20 лет</strong>: управление гипермасштабируемыми облачными и ИИ-сетями в <strong>Google</strong>, <strong>14 лет</strong> руководства критически важной ИТ-инфраструктурой, ERP и информационной безопасностью в качестве заместителя главы ИТ и ERP в совместном предприятии <strong>BrahMos Aerospace</strong>, а также международные внедрения ERP и ISO в <strong>ОАЭ, Китае и Индии</strong>.',
         cta_cv: 'Сохранить резюме руководителя (PDF)',
         cta_os: '>_ Запустить интерактивный режим OS / Терминал',
@@ -3559,7 +3778,7 @@ img[alt*="ISC2"] {
         '  <span class="term-cmd">capex</span>      — Multi-million-dollar CapEx governance, P2P & 70%+ BOM optimization',
         '  <span class="term-cmd">certs</span>      — All 9 verified credentials (PMP, PMI-RMP, CISM, ISC2, Google AI, Azure)',
         '  <span class="term-cmd">skills</span>     — Technical & executive competency matrix',
-        '  <span class="term-cmd">footprint</span>  — 20+ year international leadership footprint across India, UAE, China, US & EMEA',
+        '  <span class="term-cmd">footprint</span>  — 20+ yrs on-site (India, UAE, China) & global US/EMEA/APAC programs',
         '  <span class="term-cmd">contact</span>    — Direct email & LinkedIn links',
         '  <span class="term-cmd">pdf</span>        — Open Print / Save Executive Profile as PDF',
         '  <span class="term-cmd">clear</span>      — Clear terminal screen',
