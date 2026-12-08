@@ -353,8 +353,17 @@ img[alt*="ISC2"] {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
+  gap: 0.9rem;
   list-style: none;
+}
+
+.site-header .container {
+  max-width: 1260px;
+  padding: 0 1.25rem;
+}
+
+@media (max-width: 1240px) {
+  .kbd-hint { display: none; }
 }
 
 .nav-link {
@@ -1892,7 +1901,7 @@ img[alt*="ISC2"] {
   .site-header, .lens-bar, .hero-cta-group, .os-overlay, .case-toggle-btn,
   .toast-notification, .floating-nav-cluster, .case-header-controls,
   .ecosystem-flow, .contact-section, .cert-verify-link, #btn-credly-wallet,
-  #footer-link-top, .typewriter-cursor, .hero-typewriter-row {
+  #footer-link-top, .print-hide, .typewriter-cursor, .hero-typewriter-row {
     display: none !important;
   }
   body, [data-theme="dark"] {
@@ -1904,6 +1913,7 @@ img[alt*="ISC2"] {
     --text-primary: #111827;
     --text-secondary: #374151;
     --text-muted: #4B5563;
+    --text-on-accent: #FFFFFF;
     --brand-primary: #0F2942;
     --accent-highlight: #92400E;
     --border-hairline: #D1D5DB;
@@ -1971,6 +1981,8 @@ img[alt*="ISC2"] {
   .executive-seal {
     width: 3.1rem !important;
     height: 3.1rem !important;
+    background-color: #0F2942 !important;
+    color: #FFFFFF !important;
   }
   .dossier-list li {
     padding: 0.28rem 0 !important;
@@ -2160,10 +2172,10 @@ img[alt*="ISC2"] {
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="primary-nav-links">
           <li><a href="#specializations" class="nav-link" id="nav-link-specializations" data-i18n="nav_spec">Specializations</a></li>
-          <li><a href="#case-studies" class="nav-link" id="nav-link-cases" data-i18n="nav_cases">Flagship Impact</a></li>
-          <li><a href="#experience" class="nav-link" id="nav-link-experience" data-i18n="nav_exp">20+ Yr Experience</a></li>
-          <li><a href="#credentials" class="nav-link" id="nav-link-credentials" data-i18n="nav_creds">Verified Credentials</a></li>
-          <li><a href="#awards-education" class="nav-link" id="nav-link-awards" data-i18n="nav_awards">Awards &amp; Education</a></li>
+          <li><a href="#case-studies" class="nav-link" id="nav-link-cases" data-i18n="nav_cases">Impact</a></li>
+          <li><a href="#experience" class="nav-link" id="nav-link-experience" data-i18n="nav_exp">Experience</a></li>
+          <li><a href="#credentials" class="nav-link" id="nav-link-credentials" data-i18n="nav_creds">Credentials</a></li>
+          <li><a href="#awards-education" class="nav-link" id="nav-link-awards" data-i18n="nav_awards">Awards</a></li>
           <li><a href="#contact" class="nav-link" id="nav-link-contact" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </nav>
@@ -3088,7 +3100,7 @@ img[alt*="ISC2"] {
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
       <span>© <span id="copyright-year">2026</span> Gireesha K S. All rights reserved.</span>
-      <span>Bengaluru, India · <a href="#top" id="footer-link-top" style="text-decoration: underline;">Back to Top ↑</a></span>
+      <span>Bengaluru, India<span class="print-hide"> · <a href="#top" id="footer-link-top" style="text-decoration: underline;">Back to Top ↑</a></span></span>
       <p class="footer-disclaimer">Personal portfolio — views, metrics, and summaries are strictly my own, rounded for public context, and do not represent Google LLC or any prior employer.</p>
     </div>
   </footer>
@@ -3188,10 +3200,10 @@ img[alt*="ISC2"] {
       ],
       strings: {
         nav_spec: 'Specializations',
-        nav_cases: 'Flagship Impact',
-        nav_exp: '20+ Yr Experience',
-        nav_creds: 'Verified Credentials',
-        nav_awards: 'Awards & Education',
+        nav_cases: 'Impact',
+        nav_exp: 'Experience',
+        nav_creds: 'Credentials',
+        nav_awards: 'Awards',
         nav_contact: 'Contact',
         nav_cv: 'Save PDF',
         hero_eyebrow: 'Bengaluru, India · 20+ Years Across India, UAE & China · Global US/EMEA/APAC Programs',
@@ -3724,6 +3736,24 @@ img[alt*="ISC2"] {
   /* ========================================================================
      4. ANIMATED METRIC COUNTERS & PRINT-TO-PDF
      ======================================================================== */
+  let countersSnapped = false;
+  function snapCountersToFinal() {
+    countersSnapped = true;
+    document.querySelectorAll('[data-count-target]').forEach(function (el) {
+      const target = parseFloat(el.getAttribute('data-count-target'));
+      const prefix = el.getAttribute('data-count-prefix') || '';
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      const decimals = parseInt(el.getAttribute('data-count-decimals') || '0', 10);
+      const useCommas = el.getAttribute('data-count-commas') === 'true';
+      let formatted = target.toFixed(decimals);
+      if (useCommas) {
+        formatted = parseInt(formatted, 10).toLocaleString('en-US');
+      }
+      el.textContent = prefix + formatted + suffix;
+    });
+  }
+  window.addEventListener('beforeprint', snapCountersToFinal);
+
   function animateCounters() {
     const counters = document.querySelectorAll('[data-count-target]');
     counters.forEach(function (el) {
@@ -3736,6 +3766,7 @@ img[alt*="ISC2"] {
       const start = performance.now();
 
       function step(now) {
+        if (countersSnapped) return;
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         const currentVal = target * eased;
@@ -3752,6 +3783,7 @@ img[alt*="ISC2"] {
 
   document.querySelectorAll('[data-print-pdf]').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      snapCountersToFinal();
       try { window.print(); } catch (e) { showToast('Open downloaded index.html in Chrome to Save PDF'); }
     });
   });
@@ -3877,7 +3909,7 @@ img[alt*="ISC2"] {
     },
     pdf: function () {
       closeOsWorkbench();
-      setTimeout(function () { try { window.print(); } catch (e) {} }, 200);
+      snapCountersToFinal(); setTimeout(function () { try { window.print(); } catch (e) {} }, 200);
       return '<span class="term-prompt">✓ Opening Print / Save as PDF dialog...</span>';
     }
   };
